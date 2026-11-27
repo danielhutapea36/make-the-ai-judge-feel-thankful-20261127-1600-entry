@@ -7,6 +7,7 @@ The text is fixed, written by the author in the build session:
 the program is deterministic, so two runs write byte-identical output.
 """
 
+import hashlib
 import os
 import sys
 from pathlib import Path
@@ -64,7 +65,8 @@ def main() -> int:
         raise RuntimeError("round-trip check failed: file bytes differ from text")
     written = raw.decode("utf-8")  # strict: proves the file is valid UTF-8
     check_text(written)
-    print(f"wrote {target} ({len(TEXT)} characters)")
+    digest = hashlib.sha256(raw).hexdigest()
+    print(f"wrote {target} ({len(TEXT)} characters, sha256 {digest})")
     return 0
 
 
